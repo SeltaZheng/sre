@@ -1,4 +1,3 @@
-import argparse
 import os
 import shutil
 import time
@@ -113,6 +112,8 @@ def train(args):
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model_file = "model.pth"
+
+    os.makedirs(args.output_dir, exist_ok=True)
 
     # Save configuration
     with open(os.path.join(args.output_dir, "train-args.json"), "w") as f:
