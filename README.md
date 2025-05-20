@@ -157,6 +157,10 @@ sre predict \
   --output-file data/west_brook/output/predictions.csv
 ```
 
+## Citation
+
+Walker, J.D., Gupta, A., Fair, J.B., Goodling, P.J., and Letcher, B.A., 2025, Streamflow Rank Estimation (SRE) Model: U.S. Geological Survey software release, [https://doi.org/10.5066/P1YSANVM](https://doi.org/10.5066/P1YSANVM).
+
 ## License
 
 See [LICENSE.md](LICENSE.md) for details.
