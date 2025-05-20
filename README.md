@@ -164,3 +164,7 @@ Walker, J.D., Gupta, A., Fair, J.B., Goodling, P.J., and Letcher, B.A., 2025, St
 ## License
 
 See [LICENSE.md](LICENSE.md) for details.
+
+## Disclaimer
+
+See [DISCLAIMER.md](DISCLAIMER.md) for details.
