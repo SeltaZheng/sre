@@ -1,0 +1,45 @@
+[
+  {
+    "name": "streamflow-rank-estimation-model",
+    "organization": "U.S. Geological Survey",
+    "description": "Source code for the Streamflow Rank Estimation (SRE) Model",
+    "version": "1.0.0",
+    "status": "production",
+
+    "permissions": {
+      "usageType": "openSource",
+      "licenses": [
+        {
+          "name": "Public Domain, CC0-1.0",
+          "URL": "https://code.usgs.gov/eastern-ecological-science-center/streamflow-rank-estimation-model/-/raw/v1.0.0/LICENSE.md"
+        }
+      ]
+    },
+
+    "homepageURL": "https://code.usgs.gov/eastern-ecological-science-center/streamflow-rank-estimation-model",
+    "downloadURL": "https://code.usgs.gov/eastern-ecological-science-center/streamflow-rank-estimation-model/-/archive/v1.0.0/streamflow-rank-estimation-model-v1.0.0.zip",
+    "disclaimerURL": "https://code.usgs.gov/eastern-ecological-science-center/streamflow-rank-estimation-model/-/raw/v1.0.0/DISCLAIMER.md",
+    "repositoryURL": "https://code.usgs.gov/eastern-ecological-science-center/streamflow-rank-estimation-model.git",
+    "vcs": "git",
+
+    "laborHours": 0,
+
+    "tags": [
+      "TOPIC_TAG_1",
+      "TOPIC_TAG_2"
+    ],
+
+    "languages": [
+      "Python"
+    ],
+
+    "contact": {
+      "name": "Jeffrey D. Walker",
+      "email": "jwalker@contractor.usgs.gov"
+    },
+
+    "date": {
+      "metadataLastUpdated": "2025-05-20"
+    }
+  }
+]
