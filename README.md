@@ -14,6 +14,17 @@ Background information on the model development can be found in:
 
 The SRE model requires Python 3.9. If the version of python installed on your system is not 3.9, then use `pyenv` or `conda` to install it. Then set up a virtual environment and install the package, which will also install the dependencies (see `setup.py`), or install the dependencies manually using the `requirements.txt` file.
 
+#### Using `venv`
+
+If you already have python 3.9 installed, then create the virtual environment using `venv`:
+
+```bash
+python -m venv venv
+venv\Scripts\activate.bat # windows cmd.exe
+venv\Scripts\Activate.ps1 # windows powershell
+source myvenv/bin/activate # linux/macos
+```
+
 #### Using `pyenv`
 
 ```bash
