@@ -64,7 +64,7 @@ class MetricLogger(object):
         self.sum += val * n
         self.avg = self.sum / self.count
 
-def fit(model, criterion, optimizer, train_dl, device, epoch_num=None, verbose=False):
+def fit(model, criterion, optimizer, train_dl, device, verbose=False):
     """
     Train the model for one epoch.
 
@@ -74,7 +74,6 @@ def fit(model, criterion, optimizer, train_dl, device, epoch_num=None, verbose=F
         optimizer (torch.optim.Optimizer): The optimizer
         train_dl (torch.utils.data.DataLoader): Training data loader
         device (torch.device): Device to train on
-        epoch_num (int, optional): Current epoch number for logging. Defaults to None.
         verbose (bool, optional): Whether to print progress during training. Defaults to False.
 
     Returns:

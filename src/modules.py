@@ -11,12 +11,11 @@ class ResNet18(nn.Module):
     feature extraction.
     """
 
-    def __init__(self, pretrained=True, truncate=0):
+    def __init__(self, truncate=0):
         """
         Initialize the ResNet18 model.
 
         Args:
-            pretrained (bool, optional): Whether to use pretrained weights. Defaults to True.
             truncate (int, optional): Number of layers to remove from the end. Defaults to 0.
         """
         super(ResNet18, self).__init__()
@@ -74,7 +73,7 @@ class RankNetModule(nn.Module):
         self.transforms = transforms
 
         # Backbone selection
-        self.resnetbody = ResNet18(pretrained=True, truncate=truncate)
+        self.resnetbody = ResNet18(truncate=truncate)
 
         # Get output filters
         num_filters = get_output_shape(self.resnetbody, input_shape=(1, *input_shape))[1]

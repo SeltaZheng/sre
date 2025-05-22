@@ -51,7 +51,7 @@ class ImagesDataset(Dataset):
             image = image / 255.0  # convert to float in [0,1]
             return image
         except Exception as e:
-            # Log error but don't print unless it's critical - errors will be handled by caller
+            print(f"Error loading image {image_path}: {e}")
             return None
 
     def get_row(self, index):
@@ -87,7 +87,7 @@ class ImagesDataset(Dataset):
         sample_indices = np.random.choice(
             len(self.table), size=sample_size, replace=False
         )
-        
+
         # Process images with progress bar
         for idx in tqdm(sample_indices, desc="Computing image statistics", leave=True):
             row = self.get_row(idx)

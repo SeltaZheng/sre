@@ -299,7 +299,7 @@ def train(args):
 
         # Unfreeze backbone if needed
         if (epoch + 1) == args.unfreeze_after:
-            print(f"  Unfreezing backbone parameters for subsequent epochs")
+            print("  Unfreezing backbone parameters for subsequent epochs")
             resnet_body = model.module.resnetbody if hasattr(model, 'module') else model.resnetbody
             for p in resnet_body.parameters():
                 p.requires_grad = True

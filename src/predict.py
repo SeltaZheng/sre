@@ -1,5 +1,4 @@
 import os
-import argparse
 import time
 import numpy as np
 import pandas as pd
@@ -23,7 +22,7 @@ def load_model(model_file):
     print(f"Device: {device}")
 
     with open(model_file, "rb") as f:
-        checkpoint = torch.load(f, map_location=device)
+        checkpoint = torch.load(f, map_location=device, weights_only=False)
         params = checkpoint["params"]
         model = RankNetModule(
             input_shape=(3, params["input_shape"][0], params["input_shape"][1]),
@@ -132,6 +131,6 @@ if __name__ == "__main__":
 
         print("\n=== Complete ===")
     except Exception as e:
-        print(f"\n=== Error ===")
+        print("\n=== Error ===")
         print(f"An error occurred during prediction: {e}")
         raise
