@@ -6,7 +6,36 @@ This model has been integrated into the [USGS Flow Photo Explorer](https://www.u
 
 Background information on the model development can be found in:
 
+> Goodling, P., Fair, J., Gupta, A., Walker, J., Dubreuil, T., Hayden, M., and Letcher, B. (2025). *A low-cost approach to monitoring streamflow dynamics in small, headwater streams using timelapse imagery and a deep learning model.* EGUsphere [preprint]. https://doi.org/10.5194/egusphere-2025-1186
+
 > Gupta, A., Chang, T., Walker, J., and Letcher, B. (2022). *Towards Continuous Streamflow Monitoring with Time-Lapse Cameras and Deep Learning.* In ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies (COMPASS) (COMPASS '22). Association for Computing Machinery, New York, NY, USA, 353–363. https://doi.org/10.1145/3530190.3534805
+
+### Guidance for Use
+
+This model was developed to support low-cost monitoring of relative streamflow using timelapse imagery captured by off-the-shelf hardware. Specifically, it was designed to be used with images captured by any commercially available trail camera that supports timelapse mode.
+
+Required inputs to the model include:
+
+1. **Timelapse images** taken from a fixed vantage point of a stream or river. Ideal view is looking upstream with the bank-full width in the field of view. We recommend at least 1 year of images collected at hourly or 15-minute intervals. Night-time images are usually excluded due to their lower quality. The image files must be in JPG format.
+2. **Annotations** of image pairs that show the relative streamflow between the two images. The annotations are used to train the model to predict the relative streamflow between new images. We recommend at least 1000 annotations for model training. See details below for information on the annotation data format.
+
+For more information about field methods for image capture and annotation, see the [USGS Flow Photo Explorer](https://www.usgs.gov/apps/ecosheds/fpe/) documentation.
+
+### Authors
+
+This software was developed by the following individuals. Please contact the lead author for any questions, comments, or issues.
+
+- Jeffrey Walker, Walker Environmental Research (USGS contractor) (jdwalker@contractor.usgs.gov, ORCiD: [0000-0003-1923-6550](https://orcid.org/0000-0003-1923-6550))
+- Amrita Gupta, Microsoft AI for Good Lab
+- Jennifer Fair, USGS Eastern Ecological Science Center
+- Phillip Goodling, USGS Earth System Processes Division
+- Benjamin Letcher, USGS Eastern Ecological Science Center (Emeritus)
+
+### Citation
+
+Please use the following citation when using this software:
+
+Walker, J.D., Gupta, A., Fair, J.B., Goodling, P.J., and Letcher, B.A., 2025, Streamflow Rank Estimation (SRE) Model: U.S. Geological Survey software release, [https://doi.org/10.5066/P1YSANVM](https://doi.org/10.5066/P1YSANVM).
 
 ## Installation
 
@@ -95,6 +124,8 @@ After training is complete, the output directory will contain the following file
 - `train-metrics.csv`: Training and validation metrics by epoch
 - `checkpoints/epoch_XX.pth`: Model checkpoints for each epoch
 
+The runtime for the training process will depend on the size of the annotation dataset, the number of epochs, and whether a GPU is available. If no GPU is available, a typical training run of 20 epochs with 1,000 annotations can take approximately 2-4 hours. With a GPU, this run would take approximately 1 hour.
+
 ### Prediction
 
 A trained model can be used to predict streamflow for a new set of images using the `predict` command:
@@ -117,6 +148,8 @@ The images file must contain the following column (additional columns are allowe
 The output file will contain all original columns from the images file plus one new column (if the file already has a `score` column, it will be overwritten):
 
 - `score`: Predicted flow score for each image
+
+The runtime for the prediction process will depend on the number of images. A typical prediction run of 10,000 images takes approximately 1 hour. Note that unlike training, the prediction process is only designed to be run on a CPU (GPU support is not currently available for prediction).
 
 ### Alternative Usage (without `sre` command)
 
@@ -167,10 +200,6 @@ sre predict \
   --images-file data/west_brook/images.csv \
   --output-file data/west_brook/output/predictions.csv
 ```
-
-## Citation
-
-Walker, J.D., Gupta, A., Fair, J.B., Goodling, P.J., and Letcher, B.A., 2025, Streamflow Rank Estimation (SRE) Model: U.S. Geological Survey software release, [https://doi.org/10.5066/P1YSANVM](https://doi.org/10.5066/P1YSANVM).
 
 ## License
 
