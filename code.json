@@ -3,7 +3,7 @@
     "name": "Streamflow Rank Estimation Model",
     "organization": "U.S. Geological Survey",
     "description": "A deep learning model to estimate relative streamflow from timelapse imagery.",
-    "version": "1.0.0",
+    "version": "v1.0.0",
     "status": "Production",
 
     "permissions": {
