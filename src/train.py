@@ -231,9 +231,7 @@ def train(args):
 
         # Train
         start_time = time.time()
-        train_loss = fit(
-            model, criterion, optimizer, train_dl, device, epoch_num=epoch
-        )
+        train_loss = fit(model, criterion, optimizer, train_dl, device)
         train_time = time.time() - start_time
         metriclogs["train_loss"].append(train_loss)
 
