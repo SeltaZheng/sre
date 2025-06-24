@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="sre",
-    version="1.0.1",
+    version="1.0.0",
     description="Streamflow Rank Estimation (SRE) Model",
     author="Jeffrey D. Walker",
     author_email="jwalker@contractor.usgs.gov",
